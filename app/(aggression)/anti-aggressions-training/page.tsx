@@ -43,7 +43,7 @@ export default function Page() {
 
       <section className="am-sec pt0">
         <div className="am-wrap am-panes" data-stagger="">
-          <div className="am-pane dark">
+          <div className="am-pane am-dark">
             <span className="am-kick">Zielgruppe</span>
             <h2>
               Für wen <em>das Training ist</em>

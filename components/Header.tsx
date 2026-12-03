@@ -65,7 +65,9 @@ export default function Header() {
           <Fragment key={item.href}>
             {item.href === "/kontakt" && (
               <>
-                <Link href={amOverview.href}>{amOverview.label}</Link>
+                <Link href={amOverview.href} className="mobile-am">
+                  {amOverview.label}
+                </Link>
                 {[...amPages, amBranchen].map((p) => (
                   <Link key={p.href} href={p.href} className="mobile-sub">
                     {p.label}

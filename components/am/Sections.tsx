@@ -179,7 +179,7 @@ export function ServiceCard({
       )}
     </>
   );
-  const cls = `am-card${dark ? " dark" : ""}`;
+  const cls = `am-card${dark ? " am-dark" : ""}`;
   return href ? (
     <Link href={href} className={cls}>
       {content}

@@ -1752,6 +1752,11 @@ p {
 .nav-dd-item.current .t {
   color: var(--gold);
 }
+.mobile-menu a.mobile-am {
+  font-size: 28px;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
 .mobile-menu a.mobile-sub {
   font-family: var(--font-body);
   font-size: 17px;

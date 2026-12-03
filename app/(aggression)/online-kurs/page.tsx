@@ -55,7 +55,7 @@ export default function Page() {
             </div>
           </div>
           <div className="am-offers" data-stagger="">
-            <div className="am-offer dark">
+            <div className="am-offer am-dark">
               <span className="am-kick">Kurs</span>
               <h3>„Klar bleiben“</h3>
               <p>Über 20 Module, Vier-Wochen-Plan, praktische Übungen für den Alltag.</p>

@@ -24,7 +24,7 @@ export default function Page() {
         size="s50"
         title={
           <>
-            Gefährdungsbeurteilung &amp; Sicherheitskonzepte —{" "}
+            Gefährdungsbeurteilung &amp; Sicherheitskonzepte —{" "}
             <em>Risiken erkennen, bevor sie zum Problem werden.</em>
           </>
         }

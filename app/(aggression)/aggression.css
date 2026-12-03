@@ -329,19 +329,19 @@ a.am-card:hover {
   z-index: 1;
 }
 /* Dark variant (on navy) */
-.am-card.dark {
+.am-card.am-dark {
   background: var(--ink);
   border-color: #fff;
 }
-.am-card.dark .kicker,
-.am-card.dark .more {
+.am-card.am-dark .kicker,
+.am-card.am-dark .more {
   color: var(--gold-warm);
 }
-.am-card.dark .title,
-.am-card.dark .body {
+.am-card.am-dark .title,
+.am-card.am-dark .body {
   color: #fff;
 }
-a.am-card.dark:hover {
+a.am-card.am-dark:hover {
   background: #0e3454;
   border-color: #fff;
 }
@@ -557,12 +557,12 @@ a.am-card.dark:hover {
   flex: none;
 }
 .am-navy .am-list li,
-.am-pane.dark .am-list li {
+.am-pane.am-dark .am-list li {
   color: #fff;
   border-bottom-color: #fff;
 }
 .am-navy .am-list li::before,
-.am-pane.dark .am-list li::before {
+.am-pane.am-dark .am-list li::before {
   color: var(--gold-warm);
 }
 
@@ -574,7 +574,7 @@ a.am-card.dark:hover {
   text-transform: uppercase;
   color: var(--gold);
 }
-.am-pane.dark .am-kick {
+.am-pane.am-dark .am-kick {
   color: var(--gold-warm);
 }
 
@@ -593,7 +593,7 @@ a.am-card.dark:hover {
   background: #fff;
   border: 1px solid var(--line);
 }
-.am-pane.dark {
+.am-pane.am-dark {
   background: var(--ink);
   border: 0;
   border-top: 3px solid var(--gold);
@@ -610,7 +610,7 @@ a.am-card.dark:hover {
   font-style: italic;
   color: var(--ink);
 }
-.am-pane.dark h2 em {
+.am-pane.am-dark h2 em {
   color: var(--gold-warm);
 }
 
@@ -688,7 +688,7 @@ a.am-card.dark:hover {
   background: #fff;
   border: 1px solid var(--line);
 }
-.am-offer.dark {
+.am-offer.am-dark {
   background: var(--ink);
   border: 0;
   border-top: 3px solid var(--gold);
@@ -723,13 +723,13 @@ a.am-card.dark:hover {
   font-size: 34px;
   color: var(--ink);
 }
-.am-offer.dark .am-kick {
+.am-offer.am-dark .am-kick {
   color: var(--gold-warm);
 }
-.am-offer.dark h3,
-.am-offer.dark p,
-.am-offer.dark .price,
-.am-offer.dark .price b {
+.am-offer.am-dark h3,
+.am-offer.am-dark p,
+.am-offer.am-dark .price,
+.am-offer.am-dark .price b {
   color: #fff;
 }
 
@@ -844,6 +844,13 @@ a.am-card.dark:hover {
     font-size: 36px;
     -webkit-hyphens: auto;
     hyphens: auto;
+  }
+  /* "Gefährdungsbeurteilung" must fit one line on a 360px phone */
+  .am-h1.s50 {
+    font-size: 30px;
+  }
+  .am-fact .v {
+    font-size: 17px;
   }
   .am-pane,
   .am-offer {
