@@ -71,6 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${inter.variable} ${mono.variable}`}
     >
       <body>

@@ -1650,3 +1650,122 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   HEADER — Aggressionsmanagement dropdown (Figma 4367:1103)
+   ============================================================ */
+.nav-dd {
+  position: relative;
+}
+.nav-dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+}
+.nav-dd-trigger svg {
+  transition: transform 0.3s ease;
+}
+.nav-dd.open .nav-dd-trigger svg {
+  transform: rotate(180deg);
+}
+.nav-dd-panel {
+  position: absolute;
+  top: calc(100% + 23px);
+  left: -24px;
+  width: max-content;
+  min-width: 400px;
+  padding: 12px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(10, 41, 66, 0.12);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+.nav-dd-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+}
+/* hover bridge between trigger and panel */
+.nav-dd::after {
+  content: "";
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  top: 100%;
+  height: 26px;
+  display: none;
+}
+.nav-dd.open::after {
+  display: block;
+}
+.nav-dd.open .nav-dd-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+.nav-dd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 24px;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+.nav-dd-item:first-child {
+  border-bottom: 1px solid var(--line);
+}
+.nav-dd-item .t {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: normal;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+.nav-dd-item .s {
+  font-size: 13px;
+  line-height: normal;
+  color: var(--muted);
+}
+.nav-dd-item:hover,
+.nav-dd-item:focus-visible,
+.nav-dd-item.current {
+  background: var(--paper-warm);
+  outline: none;
+}
+.nav-dd-item:hover .t,
+.nav-dd-item:focus-visible .t,
+.nav-dd-item.current .t {
+  color: var(--gold);
+}
+.mobile-menu a.mobile-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  padding: 12px 0 12px 20px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1180px) and (min-width: 981px) {
+  .nav {
+    gap: 26px;
+  }
+}
+@media (max-width: 1100px) and (min-width: 981px) {
+  .nav .btn {
+    display: none;
+  }
+}

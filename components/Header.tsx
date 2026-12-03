@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav } from "@/lib/site";
+import NavDropdown from "@/components/am/NavDropdown";
+import { amBranchen, amOverview, amPages } from "@/lib/aggression";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -30,13 +32,15 @@ export default function Header() {
 
         <nav className="nav" aria-label="Hauptnavigation">
           {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`nav-link${pathname === item.href ? " active" : ""}`}
-            >
-              {item.label}
-            </Link>
+            <Fragment key={item.href}>
+              {item.href === "/kontakt" && <NavDropdown />}
+              <Link
+                href={item.href}
+                className={`nav-link${pathname === item.href ? " active" : ""}`}
+              >
+                {item.label}
+              </Link>
+            </Fragment>
           ))}
           <Link href="/kontakt" className="btn btn-primary">
             Termin vereinbaren <span className="arrow">→</span>
@@ -58,9 +62,19 @@ export default function Header() {
 
       <div className={`mobile-menu${open ? " open" : ""}`}>
         {nav.map((item) => (
-          <Link key={item.href} href={item.href}>
-            {item.label}
-          </Link>
+          <Fragment key={item.href}>
+            {item.href === "/kontakt" && (
+              <>
+                <Link href={amOverview.href}>{amOverview.label}</Link>
+                {[...amPages, amBranchen].map((p) => (
+                  <Link key={p.href} href={p.href} className="mobile-sub">
+                    {p.label}
+                  </Link>
+                ))}
+              </>
+            )}
+            <Link href={item.href}>{item.label}</Link>
+          </Fragment>
         ))}
         <Link href="/kontakt" className="btn btn-primary">
           Termin vereinbaren <span className="arrow">→</span>

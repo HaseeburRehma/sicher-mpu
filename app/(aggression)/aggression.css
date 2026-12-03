@@ -1,0 +1,913 @@
+/* ============================================================
+   Aggressionsmanagement section — built from Figma
+   "TyloTech Design File" › Aggressionsmanagement · Desktop 1440.
+   Desktop frame = 1440 wide, 120px side padding, 1200 content.
+   Colours reuse the site tokens (globals.css):
+   --gold = blue #0071b9 · --ink = navy #0a2a43 · --ink-soft = #243340
+   --gold-warm = sky #5aa7da · --paper-warm = tint #eef4fb
+   --line = border #d6e0ea · --muted = #5f6b76
+   ============================================================ */
+
+.am {
+  --am-pad: 120px;
+  --am-sec: 120px;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+.am-wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--am-pad);
+}
+
+.am-sec {
+  padding-block: var(--am-sec);
+}
+.am-sec.pt0 {
+  padding-top: 0;
+}
+.am-navy {
+  background: var(--ink);
+}
+.am-tint {
+  background: var(--paper-warm);
+}
+
+/* ---------- Eyebrow (Figma: Inter Medium 11 / 1.98 tracking) ---------- */
+.am-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.am-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(var(--am-rule, 1));
+}
+.am-navy .am-eyebrow {
+  color: var(--gold-warm);
+}
+
+/* ---------- Headings ---------- */
+.am-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 62px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+  hyphens: manual;
+}
+.am-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+  hyphens: manual;
+}
+.am-h1 em,
+.am-h2 em {
+  font-style: italic;
+  color: var(--ink);
+}
+.am-navy .am-h2 {
+  color: #fff;
+}
+.am-navy .am-h2 em {
+  color: var(--gold-warm);
+}
+
+/* Split-line wrapper used by the GSAP headline reveal */
+.am-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.am-line > span {
+  display: inline-block;
+}
+
+/* ---------- Buttons (Figma: 15px, 18/32, radius 4) ---------- */
+.am .btn {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.am-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+/* ---------- Hero ---------- */
+.am-hero {
+  padding-block: 40px var(--am-sec);
+}
+.am-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.am-crumb a:hover {
+  color: var(--gold);
+}
+.am-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 500px;
+  gap: 64px;
+  align-items: center;
+  margin-top: 56px;
+}
+.am-hero-row.no-media {
+  grid-template-columns: minmax(0, 820px);
+}
+.am-hero-row.with-facts {
+  grid-template-columns: minmax(0, 1fr) 470px;
+  align-items: center;
+}
+.am-h1.s56 {
+  font-size: 56px;
+}
+.am-h1.s50 {
+  font-size: 50px;
+}
+.am-hero.pb72 {
+  padding-bottom: 72px;
+}
+.am-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.am-hero-sub {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.am-hero-media {
+  position: relative;
+  height: 600px;
+  border-top: 3px solid var(--gold);
+  overflow: hidden;
+  background: var(--paper-warm);
+}
+.am-hero-media.tall {
+  height: 640px;
+}
+.am-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fact box (Gefährdungsbeurteilung hero) */
+.am-facts {
+  border: 1px solid var(--line);
+  background: #fff;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(10, 41, 66, 0.06);
+}
+.am-facts::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--gold);
+}
+.am-fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.am-fact:last-child {
+  border-bottom: 0;
+}
+.am-fact .k {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.am-fact .v {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ---------- Intro ---------- */
+.am-intro {
+  padding-bottom: var(--am-sec);
+}
+.am-intro-text {
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.am-lead {
+  border-left: 2px solid var(--gold);
+  padding-left: 32px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.am-body {
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.am-body p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* ---------- Section head ---------- */
+.am-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.am-head-split {
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 80px;
+  align-items: end;
+}
+.am-head-split p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.am-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ---------- Service cards ---------- */
+.am-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.am-grid3 > .am-card {
+  margin: 0 -1px -1px 0;
+}
+.am-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.am-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  background: #fff;
+  position: relative;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+.am-card .kicker {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.am-card .title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.am-card .body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.am-card .more {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gold);
+  white-space: pre;
+  margin-top: auto;
+}
+.am-card .more .arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+a.am-card:hover .more .arrow {
+  transform: translateX(5px);
+}
+a.am-card:hover {
+  border-color: var(--gold);
+  z-index: 1;
+}
+/* Dark variant (on navy) */
+.am-card.dark {
+  background: var(--ink);
+  border-color: #fff;
+}
+.am-card.dark .kicker,
+.am-card.dark .more {
+  color: var(--gold-warm);
+}
+.am-card.dark .title,
+.am-card.dark .body {
+  color: #fff;
+}
+a.am-card.dark:hover {
+  background: #0e3454;
+  border-color: #fff;
+}
+.am-textlink {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold-warm);
+  white-space: pre-wrap;
+}
+.am-textlink .arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+.am-textlink:hover .arrow {
+  transform: translateX(5px);
+}
+
+/* ---------- Why-us statement ---------- */
+.am-split {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 80px;
+  align-items: start;
+}
+.am-split.w440 {
+  grid-template-columns: 440px minmax(0, 1fr);
+}
+.am-statement {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---------- Steps / pillars ---------- */
+.am-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  align-items: start;
+}
+.am-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 32px;
+  border-left: 1px solid var(--line);
+}
+.am-step:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.am-step .num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--gold);
+}
+.am-step .t {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.am-step .d {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Closing CTA ---------- */
+.am-cta-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  gap: 64px;
+  align-items: center;
+}
+.am-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.am-cta > p {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ---------- Enquiry form ---------- */
+.am-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.am-form-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: normal;
+  color: var(--gold);
+}
+.am-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.am-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  transition: border-color 0.25s ease;
+  position: relative;
+}
+.am-field:focus-within {
+  border-bottom-color: var(--gold);
+}
+.am-field label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.am-field input,
+.am-field select,
+.am-field textarea {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: normal;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  width: 100%;
+  outline: none;
+}
+.am-field input::placeholder,
+.am-field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.am-field textarea {
+  height: 72px;
+  resize: vertical;
+}
+.am-field select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 20px;
+  background: url("/images/aggression/chevron-down.svg") no-repeat right center / 12px 12px;
+}
+.am-consent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.am-consent input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--gold);
+}
+.am-consent a {
+  color: var(--gold);
+}
+.am-form .btn {
+  align-self: flex-start;
+}
+.am-form-msg {
+  font-size: 14px;
+  color: var(--rust);
+}
+
+/* Steps on navy */
+.am-navy .am-step {
+  border-left-color: #fff;
+}
+.am-navy .am-step .num {
+  color: var(--gold-warm);
+}
+.am-navy .am-step .t,
+.am-navy .am-step .d {
+  color: #fff;
+}
+
+/* ---------- List items ("+" marker) ---------- */
+.am-list {
+  list-style: none;
+}
+.am-list li {
+  display: flex;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.am-list li::before {
+  content: "+";
+  font-weight: 500;
+  color: var(--gold);
+  flex: none;
+}
+.am-navy .am-list li,
+.am-pane.dark .am-list li {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+.am-navy .am-list li::before,
+.am-pane.dark .am-list li::before {
+  color: var(--gold-warm);
+}
+
+/* Small uppercase kicker (cards / offers / captions) */
+.am-kick {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.am-pane.dark .am-kick {
+  color: var(--gold-warm);
+}
+
+/* ---------- Two panes (Für wen / Was Sie bekommen) ---------- */
+.am-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.am-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 52px 48px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.am-pane.dark {
+  background: var(--ink);
+  border: 0;
+  border-top: 3px solid var(--gold);
+}
+.am-pane h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+}
+.am-pane h2 em {
+  font-style: italic;
+  color: var(--ink);
+}
+.am-pane.dark h2 em {
+  color: var(--gold-warm);
+}
+
+/* ---------- Format statement ---------- */
+.am-format-text {
+  padding-top: 8px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- FAQ ---------- */
+.am-faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.am-faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: padding 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.am-faq-q[aria-expanded="true"] {
+  padding-bottom: 12px;
+}
+.am-faq-q .tog {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--gold);
+  flex: none;
+  width: 16px;
+  text-align: center;
+}
+.am-faq-a {
+  overflow: hidden;
+}
+.am-faq-a p {
+  max-width: 680px;
+  padding-bottom: 28px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Offers (online course) ---------- */
+.am-offer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  gap: 64px;
+  align-items: start;
+}
+.am-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.am-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.am-offer.dark {
+  background: var(--ink);
+  border: 0;
+  border-top: 3px solid var(--gold);
+}
+.am-offer h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+}
+.am-offer h3 em {
+  font-style: italic;
+  color: var(--ink);
+}
+.am-offer p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.am-offer .price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.am-offer .price b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 34px;
+  color: var(--ink);
+}
+.am-offer.dark .am-kick {
+  color: var(--gold-warm);
+}
+.am-offer.dark h3,
+.am-offer.dark p,
+.am-offer.dark .price,
+.am-offer.dark .price b {
+  color: #fff;
+}
+
+/* ---------- Image row (Branchen) ---------- */
+.am-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.am-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.am-scene .ph {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+.am-scene .ph img {
+  object-fit: cover;
+}
+.am-scene .am-kick {
+  color: var(--muted);
+}
+
+/* ============================================================
+   Responsive — Figma is desktop-only; these keep the same
+   system intact on smaller screens.
+   ============================================================ */
+@media (max-width: 1280px) {
+  .am {
+    --am-pad: 64px;
+    --am-sec: 100px;
+  }
+  .am-hero-row {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 48px;
+  }
+  .am-cta-row {
+    grid-template-columns: minmax(0, 1fr) 500px;
+    gap: 48px;
+  }
+  .am-h1,
+  .am-h1.s56 {
+    font-size: 52px;
+  }
+  .am-h1.s50 {
+    font-size: 46px;
+  }
+  .am-offer-row {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 980px) {
+  .am {
+    --am-pad: 32px;
+    --am-sec: 80px;
+  }
+  .am-h1,
+  .am-h1.s56,
+  .am-h1.s50 {
+    font-size: 44px;
+  }
+  .am-pane {
+    padding: 40px 32px;
+  }
+  .am-h2 {
+    font-size: 40px;
+  }
+  .am-hero-row,
+  .am-hero-row.with-facts,
+  .am-offer-row,
+  .am-panes,
+  .am-cta-row,
+  .am-split,
+  .am-split.w440,
+  .am-head-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .am-hero-media,
+  .am-hero-media.tall {
+    height: 460px;
+  }
+  .am-grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .am-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+  .am-step:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .am-statement {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .am {
+    --am-pad: 20px;
+    --am-sec: 64px;
+  }
+  .am-h1,
+  .am-h1.s56,
+  .am-h1.s50 {
+    font-size: 36px;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .am-pane,
+  .am-offer {
+    padding: 32px 24px;
+  }
+  .am-pane h2 {
+    font-size: 28px;
+  }
+  .am-format-text {
+    font-size: 21px;
+  }
+  .am-faq-q {
+    font-size: 19px;
+  }
+  .am-h2 {
+    font-size: 34px;
+  }
+  .am-hero-sub,
+  .am-cta > p {
+    font-size: 17px;
+  }
+  .am-lead {
+    font-size: 22px;
+    padding-left: 20px;
+  }
+  .am-body {
+    padding-left: 22px;
+  }
+  .am-hero-media,
+  .am-hero-media.tall {
+    height: 360px;
+  }
+  .am-grid3,
+  .am-grid2,
+  .am-scenes,
+  .am-form-row,
+  .am-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .am-step {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .am-card {
+    padding: 28px;
+  }
+  .am-form {
+    padding: 28px 22px;
+  }
+  .am-statement {
+    font-size: 24px;
+  }
+  .am-fact {
+    padding: 18px 20px;
+  }
+  .am .btn {
+    white-space: normal;
+  }
+}
+
+/* Hide reveal targets until GSAP takes over (only when JS + motion on). */
+@media (prefers-reduced-motion: no-preference) {
+  html.am-js [data-reveal],
+  html.am-js [data-stagger] > * {
+    visibility: hidden;
+  }
+}
