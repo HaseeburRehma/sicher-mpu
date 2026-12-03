@@ -13,7 +13,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  * Markup opts in with attributes:
  *   data-reveal            fade + rise when scrolled into view
  *   data-reveal="split"    headline: lines slide up out of a mask
- *   data-reveal="media"    image: wipe up from the bottom, then slow parallax
  *   data-stagger           children rise one after another
  */
 export default function AmMotion({ children }: { children: ReactNode }) {
@@ -82,29 +81,6 @@ export default function AmMotion({ children }: { children: ReactNode }) {
           );
         });
 
-        // Images: wipe + settle, then parallax while scrolling past
-        el.querySelectorAll<HTMLElement>('[data-reveal="media"]').forEach((m) => {
-          const img = m.querySelector("img");
-          gsap.set(m, { autoAlpha: 1 });
-          const tl = gsap.timeline({ scrollTrigger: trigger(m) });
-          tl.fromTo(
-            m,
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }
-          );
-          if (img) {
-            tl.fromTo(img, { scale: 1.18 }, { scale: 1.06, duration: 1.6, ease: "expo.out" }, 0.1);
-            gsap.fromTo(
-              img,
-              { yPercent: -3 },
-              {
-                yPercent: 3,
-                ease: "none",
-                scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: true },
-              }
-            );
-          }
-        });
 
         // Headlines split into masked lines (after webfonts settle)
         const heads = el.querySelectorAll<HTMLElement>('[data-reveal="split"]');
@@ -112,7 +88,12 @@ export default function AmMotion({ children }: { children: ReactNode }) {
           if (cancelled) return;
           ctx.add(() => {
             heads.forEach((h) => {
-              const split = SplitText.create(h, { type: "lines", mask: "lines", linesClass: "am-split-line" });
+              const split = SplitText.create(h, {
+                type: "lines",
+                mask: "lines",
+                linesClass: "am-split-line",
+                reduceWhiteSpace: false, // keep the &nbsp; that holds "—" to the word before it
+              });
               splits.push(split);
               gsap.set(h, { autoAlpha: 1 });
               gsap.fromTo(

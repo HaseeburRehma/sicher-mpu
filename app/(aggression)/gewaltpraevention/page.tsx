@@ -17,13 +17,12 @@ export default function Page() {
         size="s56"
         title={
           <>
-            Gewaltprävention — <em>Schutz für alle, die mit Menschen arbeiten.</em>
+            Gewaltprävention — <em>Schutz für alle, die mit Menschen arbeiten.</em>
           </>
         }
         sub="Wir stärken Mitarbeitende mit Publikumskontakt darin, Gefahren früh zu erkennen, souverän zu handeln und sich und andere zu schützen — praxisnah und auf Ihren Arbeitsplatz zugeschnitten."
         primary={{ label: "Training anfragen", href: "#situation" }}
         secondary={{ label: "Situation schildern", href: "#situation" }}
-        image={{ src: "/images/aggression/hero-gewaltpraevention.jpg", alt: "Training für Verwaltungsmitarbeitende am Schalter" }}
       />
       <Intro
         lead="Wer täglich mit Menschen arbeitet, erlebt auch angespannte Momente — am Empfang, in der Beratung, im Außendienst."

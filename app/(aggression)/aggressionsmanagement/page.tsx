@@ -31,8 +31,6 @@ export default function AggressionsmanagementPage() {
         }
         sub="Ob als gerichtliche oder behördliche Auflage, als Baustein Ihrer MPU-Vorbereitung oder für Ihr Team: Wir bieten professionelles Anti-Aggressions-Training, Deeskalation und Gewaltprävention — individuell, diskret und praxisnah. Keine Standard-Floskeln, keine auswendig gelernten Sätze."
         primary={{ label: "Situation schildern", href: "#situation" }}
-        image={{ src: "/images/aggression/hero-uebersicht.jpg", alt: "Ruhiges Gespräch zweier Erwachsener am Tisch" }}
-        tall
       />
 
       <Intro

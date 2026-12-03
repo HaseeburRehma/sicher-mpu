@@ -27,13 +27,12 @@ export default function Page() {
         size="s56"
         title={
           <>
-            Anti-Aggressions-Training — <em>professionell, diskret, auf Sie zugeschnitten.</em>
+            Anti-Aggressions-Training — <em>professionell, diskret, auf Sie zugeschnitten.</em>
           </>
         }
         sub="Sie möchten Ihren Umgang mit Wut und Aggression verändern — freiwillig, wegen einer Auflage oder als Teil Ihrer MPU-Vorbereitung? Wir begleiten Sie mit einem Programm, das zu Ihrer Situation passt."
         primary={{ label: "Kostenfreies Erstgespräch vereinbaren", href: "#situation" }}
         secondary={{ label: "Situation schildern", href: "#situation" }}
-        image={{ src: "/images/aggression/hero-anti-aggressions-training.jpg", alt: "1-zu-1 Sitzung mit einer Beraterin" }}
       />
 
       <Intro

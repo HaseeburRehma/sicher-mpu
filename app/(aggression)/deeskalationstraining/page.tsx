@@ -17,13 +17,12 @@ export default function Page() {
         size="s56"
         title={
           <>
-            Deeskalationstraining — <em>handlungsfähig bleiben, wenn ein Gespräch kippt.</em>
+            Deeskalationstraining — <em>handlungsfähig bleiben, wenn ein Gespräch kippt.</em>
           </>
         }
         sub="Wir trainieren Ihr Team, Eskalationen früh zu erkennen, souverän zu reagieren und auch unter Druck ruhig zu bleiben — praxisnah und auf Ihren Arbeitsalltag zugeschnitten."
         primary={{ label: "Training anfragen", href: "#situation" }}
         secondary={{ label: "Situation schildern", href: "#situation" }}
-        image={{ src: "/images/aggression/hero-deeskalationstraining.jpg", alt: "Teamtraining mit Pflegekräften" }}
       />
       <Intro
         lead="Angespannte Situationen entstehen überall, wo Menschen auf Menschen treffen — am Schalter, in der Pflege, im Jobcenter, im Nahverkehr."

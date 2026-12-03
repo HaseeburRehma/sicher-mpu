@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
 import EnquiryForm from "@/components/am/EnquiryForm";
 import Faq from "@/components/am/Faq";
@@ -43,12 +42,8 @@ export function Hero({
   sub,
   primary,
   secondary = { label: "Kostenfreies Erstgespräch", href: "#situation" },
-  image,
-  tall,
   aside,
-  textOnly,
   size,
-  pb72,
 }: {
   current?: string;
   eyebrow: string;
@@ -56,22 +51,19 @@ export function Hero({
   sub: string;
   primary: Cta;
   secondary?: Cta;
-  image?: { src: string; alt: string };
-  tall?: boolean;
   aside?: ReactNode;
-  textOnly?: boolean;
   size?: "s56" | "s50";
-  pb72?: boolean;
 }) {
   const crumbs = [
     { name: "Start", item: site.url },
     { name: amOverview.label, item: site.url + amOverview.href },
     ...(current ? [{ name: current }] : []),
   ];
-  const rowCls = `am-hero-row${textOnly ? " no-media" : ""}${aside ? " with-facts" : ""}`;
+  // No imagery in this section: text-only hero (Figma /branchen pattern), fact box where given.
+  const rowCls = `am-hero-row ${aside ? "with-facts" : "no-media"}`;
 
   return (
-    <section className={`am-hero${pb72 ? " pb72" : ""}`}>
+    <section className="am-hero">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -108,11 +100,6 @@ export function Hero({
               <Btn cta={secondary} kind="secondary" />
             </div>
           </div>
-          {image && (
-            <div className={`am-hero-media${tall ? " tall" : ""}`} data-reveal="media">
-              <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 980px) 100vw, 500px" />
-            </div>
-          )}
           {aside}
         </div>
       </div>

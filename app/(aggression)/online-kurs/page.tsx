@@ -20,13 +20,12 @@ export default function Page() {
         size="s56"
         title={
           <>
-            „Klar bleiben“ — <em>Ihr Online-Kurs gegen Wut und Aggression.</em>
+            „Klar bleiben“ — <em>Ihr Online-Kurs gegen Wut und Aggression.</em>
           </>
         }
         sub="Arbeiten Sie in Ihrem Tempo an Ihrem Umgang mit Wut — von zuhause, wann es für Sie passt. Über 20 Module, ein klarer Vier-Wochen-Plan und praktische Übungen für den Alltag."
         primary={{ label: "Zum Kurs", href: "#angebot" }}
         secondary={{ label: "Situation schildern", href: "#situation" }}
-        image={{ src: "/images/aggression/hero-online-kurs.jpg", alt: "Person arbeitet zuhause entspannt am Laptop" }}
       />
       <Intro
         lead="Nicht jeder möchte oder kann vor Ort kommen. Mit „Klar bleiben“ arbeiten Sie eigenständig und flexibel an sich — strukturiert, verständlich und mit echten Werkzeugen für den Alltag."

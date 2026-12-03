@@ -17,13 +17,12 @@ export default function Page() {
         size="s56"
         title={
           <>
-            Interventionstraining — <em>sicher eingreifen, sich und andere schützen.</em>
+            Interventionstraining — <em>sicher eingreifen, sich und andere schützen.</em>
           </>
         }
         sub="Wenn Deeskalation nicht mehr greift, zählt sicheres Handeln. Wir trainieren Ihr Team in Eigensicherung, abgestimmter Teamintervention und dem rechtlich sicheren Rahmen."
         primary={{ label: "Training anfragen", href: "#situation" }}
         secondary={{ label: "Situation schildern", href: "#situation" }}
-        image={{ src: "/images/aggression/hero-interventionstraining.jpg", alt: "Teamtraining zur Eigensicherung" }}
       />
       <Intro
         lead="Nicht jede Situation lässt sich mit Worten lösen. Für die Fälle, in denen eingegriffen werden muss, braucht Ihr Team Sicherheit — körperlich, im Ablauf und rechtlich."
